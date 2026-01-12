@@ -50,17 +50,13 @@ async function sendNotification(product, price) {
 
 // Function to check the price of a product
 async function checkPrice(product) {
-    try {
         const config = {
             headers: {
                 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3'
             }   
         };
-    } catch (error) {
-        console.error(`Error in configuration for ${product.name}:`, error.message);
-    }
     try {
-        const { data } = await axios.get(product.url);
+        const { data } = await axios.get(product.url, config);
         const $ = cheerio.load(data);
         
         // Find the price

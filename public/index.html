@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Tracker</title>
+    <style>
+        body { font-family:sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+        .form-group {margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+        input {width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px;}
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>Price Tracker</h1>
+    <p> Sign up to track prices for 3D Printing gear and lab equipment</p>
+
+    <form action="/submit" method="POST">
+        <div class="form-group">
+            <label for="userName">First Name:</label>
+            <input type="text" id="userName" name="userName" required placeholder="Enter your first name">
+        </div>
+
+        <div class="form-group">
+            <label for="userEmail">Email Address:</label>
+            <input type="email" id="userEmail" name="userEmail" required placeholder="you@example.com">
+        </div>
+
+        <div class="form-group">
+            <label for="targetPrice">Product URL (Amazon/Qidi):</label>
+            <input type="url" id="productURL" name="productURL" required placeholder="https://...">
+        </div>
+
+        <div class="form-group">
+            <label for="targetPrice">Target Price ($):</label>
+            <input type="number" id="targetPrice" name="targetPrice" required placeholder="Enter your target price">
+
+        <button type="submit">Start Tracking</button>
+    </form>
+</body>
+</html>
